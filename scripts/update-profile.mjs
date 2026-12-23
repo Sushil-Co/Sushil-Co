@@ -74,23 +74,22 @@ function buildBentoSvg(mode) {
     .sans { font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
-    /* Original Clean Staggered Fade-Lift Cycle: #6 → #4 (6.8s loop) */
-    @keyframes slide1Cycle {
+    /* One-shot on load: #6 fades in -> holds -> fades out -> #4 fades in & stays until refresh */
+    @keyframes slide1Once {
       0% { opacity: 0; transform: translateY(14px); }
-      10%, 42% { opacity: 1; transform: translateY(0); }
-      50%, 100% { opacity: 0; transform: translateY(-10px); }
-    }
-    @keyframes slide2Cycle {
-      0%, 50% { opacity: 0; transform: translateY(14px); }
-      60%, 92% { opacity: 1; transform: translateY(0); }
+      14%, 76% { opacity: 1; transform: translateY(0); }
       100% { opacity: 0; transform: translateY(-10px); }
     }
-    .s1l1 { opacity: 0; animation: slide1Cycle 6.8s cubic-bezier(0.4,0,0,1) 0s infinite; }
-    .s1l2 { opacity: 0; animation: slide1Cycle 6.8s cubic-bezier(0.4,0,0,1) 0.14s infinite; }
-    .s1l3 { opacity: 0; animation: slide1Cycle 6.8s cubic-bezier(0.4,0,0,1) 0.28s infinite; }
-    .s2l1 { opacity: 0; animation: slide2Cycle 6.8s cubic-bezier(0.4,0,0,1) 0s infinite; }
-    .s2l2 { opacity: 0; animation: slide2Cycle 6.8s cubic-bezier(0.4,0,0,1) 0.14s infinite; }
-    .s2l3 { opacity: 0; animation: slide2Cycle 6.8s cubic-bezier(0.4,0,0,1) 0.28s infinite; }
+    @keyframes slide2Stay {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .s1l1 { opacity: 0; animation: slide1Once 3.1s cubic-bezier(0.4,0,0,1) 0s forwards; }
+    .s1l2 { opacity: 0; animation: slide1Once 3.1s cubic-bezier(0.4,0,0,1) 0.14s forwards; }
+    .s1l3 { opacity: 0; animation: slide1Once 3.1s cubic-bezier(0.4,0,0,1) 0.28s forwards; }
+    .s2l1 { opacity: 0; animation: slide2Stay 0.7s cubic-bezier(0.4,0,0,1) 3.2s forwards; }
+    .s2l2 { opacity: 0; animation: slide2Stay 0.7s cubic-bezier(0.4,0,0,1) 3.34s forwards; }
+    .s2l3 { opacity: 0; animation: slide2Stay 0.7s cubic-bezier(0.4,0,0,1) 3.48s forwards; }
 
     @keyframes cardEnter {
       0% { opacity: 0; transform: translateY(12px); }
@@ -331,7 +330,7 @@ const outDir = path.join(process.cwd(), 'assets');
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, 'bento-light.svg'), buildBentoSvg('light'));
 fs.writeFileSync(path.join(outDir, 'bento-dark.svg'), buildBentoSvg('dark'));
-fs.writeFileSync(path.join(outDir, 'bento-light-v16.svg'), buildBentoSvg('light'));
-fs.writeFileSync(path.join(outDir, 'bento-dark-v16.svg'), buildBentoSvg('dark'));
+fs.writeFileSync(path.join(outDir, 'bento-light-v17.svg'), buildBentoSvg('light'));
+fs.writeFileSync(path.join(outDir, 'bento-dark-v17.svg'), buildBentoSvg('dark'));
 
-console.log('SUSHIL_IN_V16_GENERATED');
+console.log('SUSHIL_IN_V17_GENERATED');
