@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="624" viewBox="0 0 840 624" fill="none">
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    @keyframes blurReveal {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .h1 { opacity: 0; animation: blurReveal 0.8s cubic-bezier(0.4,0,0,1) 0.08s forwards; }
+    .h2 { opacity: 0; animation: blurReveal 0.8s cubic-bezier(0.4,0,0,1) 0.28s forwards; }
+    .h3 { opacity: 0; animation: blurReveal 0.8s cubic-bezier(0.4,0,0,1) 0.48s forwards; }
+    .avail { opacity: 0; animation: blurReveal 0.7s cubic-bezier(0.4,0,0,1) 0.65s forwards; }
+
+    @keyframes pulseGreen {
+      0%, 100% { r: 4; opacity: 0.75; }
+      50% { r: 9; opacity: 0; }
+    }
+    .g-ring { animation: pulseGreen 2.2s ease-in-out infinite; }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.35; }
+      25% { opacity: 1; }
+      55% { opacity: 0.45; }
+    }
+    .d1 { animation: dotPulse 4s ease-in-out 0s infinite; }
+    .d2 { animation: dotPulse 4s ease-in-out 1s infinite; }
+    .d3 { animation: dotPulse 4s ease-in-out 2s infinite; }
+    .d4 { animation: dotPulse 4s ease-in-out 3s infinite; }
+
+    @keyframes drawLine {
+      0% { stroke-dashoffset: 380; }
+      65%, 100% { stroke-dashoffset: 0; }
+    }
+    .c-line {
+      stroke-dasharray: 380;
+      stroke-dashoffset: 380;
+      animation: drawLine 3.4s ease-in-out infinite;
+    }
+    @keyframes tipGlow {
+      0%, 55% { opacity: 0; }
+      72%, 100% { opacity: 1; }
+    }
+    .c-dot { animation: tipGlow 3.4s ease-in-out infinite; }
+
+    @keyframes radar {
+      0% { r: 6; opacity: 0.9; }
+      100% { r: 24; opacity: 0; }
+    }
+    .m-ring { animation: radar 2.2s cubic-bezier(0.2,0.7,0.4,1) infinite; }
+  </style>
+  <defs>
+    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mapFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="68%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+    </linearGradient>
+    <clipPath id="mapClip">
+      <rect x="0.5" y="420.5" width="268" height="203" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <!-- HERO (Option 1 — clean Alex Carter rhythm, no repeated name) -->
+  <text x="4" y="42" class="sans h1" font-size="34" font-weight="600" fill="#141416" letter-spacing="-1">Hi, I’m a Developer!</text>
+  <text x="4" y="84" class="sans h2" font-size="34" font-weight="600" letter-spacing="-1">
+    <tspan fill="#b4b4ba" font-weight="500">I build</tspan><tspan fill="#141416"> Websites, SaaS</tspan><tspan fill="#b4b4ba" font-weight="500"> &amp;</tspan>
+  </text>
+  <text x="4" y="126" class="sans h3" font-size="34" font-weight="600" fill="#f97316" letter-spacing="-1">Growth Systems.</text>
+
+  <g transform="translate(278,115)">
+    <g class="avail">
+      <circle cx="0" cy="0" r="4.5" fill="#22c55e" class="g-ring"/>
+      <circle cx="0" cy="0" r="4.5" fill="#22c55e"/>
+      <text x="12" y="4" class="sans" font-size="13" font-weight="500" fill="#52525b">Available</text>
+    </g>
+  </g>
+
+  <!-- ROW 1 LEFT: What I Build (411 x 226) — Plain heading + clean vertical timeline -->
+  <rect x="0.5" y="178.5" width="411" height="226" rx="20" fill="#ffffff" stroke="#eaecef"/>
+  <text x="26" y="210" class="sans" font-size="13.5" font-weight="500" fill="#6b7280">What I Build</text>
+
+  <line x1="32" y1="242" x2="32" y2="368" stroke="#e4e4e7" stroke-width="1"/>
+  <circle cx="32" cy="244" r="3.5" fill="#141416" class="d1"/>
+  <text x="48" y="247" class="sans" font-size="13" font-weight="500" fill="#141416">Premium Websites</text>
+  <text x="48" y="263" class="sans" font-size="11" fill="#6b7280">Custom UI · Edge-fast speed</text>
+
+  <circle cx="32" cy="284" r="3.5" fill="#141416" class="d2"/>
+  <text x="48" y="287" class="sans" font-size="13" font-weight="500" fill="#141416">SaaS Dashboards</text>
+  <text x="48" y="303" class="sans" font-size="11" fill="#6b7280">Clean admin &amp; web tools</text>
+
+  <circle cx="32" cy="324" r="3.5" fill="#141416" class="d3"/>
+  <text x="48" y="327" class="sans" font-size="13" font-weight="500" fill="#141416">Landing Pages</text>
+  <text x="48" y="343" class="sans" font-size="11" fill="#6b7280">Focused · Conversion ready</text>
+
+  <circle cx="32" cy="364" r="3.5" fill="#141416" class="d4"/>
+  <text x="48" y="367" class="sans" font-size="13" font-weight="500" fill="#141416">AI Automations</text>
+  <text x="48" y="383" class="sans" font-size="11" fill="#6b7280">Workflows that save time</text>
+
+  <!-- ROW 1 RIGHT: Growth & Sales (411 x 226) — Plain heading -->
+  <rect x="428.5" y="178.5" width="411" height="226" rx="20" fill="#ffffff" stroke="#eaecef"/>
+  <text x="454" y="210" class="sans" font-size="13.5" font-weight="500" fill="#6b7280">Growth &amp; Sales</text>
+
+  <text x="454" y="248" class="sans" font-size="16" font-weight="500" fill="#141416">SEO, AEO, GEO &amp; Ads</text>
+  <text x="454" y="266" class="sans" font-size="11.5" fill="#6b7280">Traffic that converts into leads &amp; sales</text>
+
+  <rect x="744" y="234" width="72" height="22" rx="11" fill="rgba(34,197,94,0.12)"/>
+  <text x="780" y="249" class="sans" font-size="10.5" font-weight="600" fill="#16a34a" text-anchor="middle">↗ Scaling</text>
+
+  <g transform="translate(454,296)">
+    <path d="M0 78 C 60 72, 100 50, 165 54 C 230 58, 280 28, 362 8 L 362 84 L 0 84 Z" fill="url(#areaGrad)"/>
+    <path class="c-line" d="M0 78 C 60 72, 100 50, 165 54 C 230 58, 280 28, 362 8" stroke="#f97316" stroke-width="2.4" stroke-linecap="round"/>
+    <circle class="c-dot" cx="360" cy="9" r="4" fill="#f97316"/>
+  </g>
+
+  <!-- ROW 2 LEFT: Stylized INDIA Map with Radar Pin (269 x 204) — Plain heading -->
+  <rect x="0.5" y="420.5" width="268" height="203" rx="20" fill="#fafafa" stroke="#eaecef"/>
+  <g clip-path="url(#mapClip)">
+    <path d="M-10 460 C 55 454, 105 500, 170 490 C 225 480, 250 442, 290 454" stroke="#e4e4e7" stroke-width="5"/>
+    <path d="M-10 530 C 48 538, 90 494, 155 524 C 215 554, 240 514, 290 530" stroke="#e4e4e7" stroke-width="3.5"/>
+    <path d="M52 409 C 64 474, 92 534, 82 634" stroke="#e4e4e7" stroke-width="3"/>
+    <path d="M168 409 C 158 474, 190 542, 180 634" stroke="#e4e4e7" stroke-width="4"/>
+    <path d="M15 564 L 265 539 M 20 489 L 260 464" stroke="#e4e4e7" stroke-width="1.4" opacity="0.7"/>
+    <rect x="0.5" y="420.5" width="268" height="203" fill="url(#mapFade)"/>
+  </g>
+  <text x="24" y="452" class="sans" font-size="13.5" font-weight="500" fill="#6b7280">Map</text>
+  <circle cx="135" cy="506" r="6" fill="none" stroke="#f97316" stroke-width="1.5" class="m-ring"/>
+  <circle cx="135" cy="506" r="5" fill="#f97316"/>
+  <text x="135" y="578" class="sans" font-size="15" font-weight="500" fill="#141416" text-anchor="middle" letter-spacing="4.5">INDIA</text>
+  <text x="135" y="595" class="sans" font-size="9.5" font-weight="500" fill="#6b7280" text-anchor="middle" letter-spacing="1.8">REMOTE WORLDWIDE</text>
+  <text x="135" y="610" class="sans" font-size="9" fill="#b4b4ba" text-anchor="middle" letter-spacing="0.8">28.6139° N, 77.2090° E</text>
+
+  <!-- ROW 2 RIGHT: Currently Open To (555 x 203) — Plain heading, replaces duplicate Contributions -->
+  <rect x="284.5" y="420.5" width="555" height="203" rx="20" fill="#ffffff" stroke="#eaecef"/>
+  <text x="308" y="452" class="sans" font-size="13.5" font-weight="500" fill="#6b7280">Currently Open To</text>
+  <text x="816" y="452" class="sans" font-size="12" font-weight="400" fill="#6b7280" text-anchor="end">Remote</text>
+
+  <circle cx="314" cy="489" r="3.5" fill="#141416" class="d1"/>
+  <text x="330" y="492" class="sans" font-size="13.5" font-weight="500" fill="#141416">Custom Websites &amp; SaaS</text>
+  <text x="330" y="508" class="sans" font-size="11.5" fill="#6b7280">High-craft UI, dashboards &amp; scalable web apps</text>
+  <line x1="308" y1="521" x2="816" y2="521" stroke="#e4e4e7" stroke-width="0.8" opacity="0.65"/>
+
+  <circle cx="314" cy="541" r="3.5" fill="#141416" class="d2"/>
+  <text x="330" y="544" class="sans" font-size="13.5" font-weight="500" fill="#141416">AI Workflow Automations</text>
+  <text x="330" y="560" class="sans" font-size="11.5" fill="#6b7280">Smart systems that save time every day</text>
+  <line x1="308" y1="573" x2="816" y2="573" stroke="#e4e4e7" stroke-width="0.8" opacity="0.65"/>
+
+  <circle cx="314" cy="593" r="3.5" fill="#f97316" class="d3"/>
+  <text x="330" y="596" class="sans" font-size="13.5" font-weight="500" fill="#141416">SEO, AEO, GEO &amp; Performance Ads</text>
+  <text x="330" y="612" class="sans" font-size="11.5" fill="#6b7280">Traffic built to convert into real sales</text>
+</svg>
