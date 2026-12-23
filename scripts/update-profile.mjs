@@ -74,7 +74,7 @@ function buildBentoSvg(mode) {
     .sans { font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
-    /* One-shot on load: #6 fades in -> holds -> fades out -> #4 fades in & stays until refresh */
+    /* One-shot on load: #6 fades in, holds, fades out, #4 fades in and stays until refresh */
     @keyframes slide1Once {
       0% { opacity: 0; transform: translateY(14px); }
       14%, 76% { opacity: 1; transform: translateY(0); }
@@ -330,7 +330,7 @@ const outDir = path.join(process.cwd(), 'assets');
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, 'bento-light.svg'), buildBentoSvg('light'));
 fs.writeFileSync(path.join(outDir, 'bento-dark.svg'), buildBentoSvg('dark'));
-fs.writeFileSync(path.join(outDir, 'bento-light-v17.svg'), buildBentoSvg('light'));
-fs.writeFileSync(path.join(outDir, 'bento-dark-v17.svg'), buildBentoSvg('dark'));
+fs.writeFileSync(path.join(outDir, 'bento-light-v18.svg'), buildBentoSvg('light'));
+fs.writeFileSync(path.join(outDir, 'bento-dark-v18.svg'), buildBentoSvg('dark'));
 
-console.log('SUSHIL_IN_V17_GENERATED');
+console.log('SUSHIL_IN_V18_GENERATED');
