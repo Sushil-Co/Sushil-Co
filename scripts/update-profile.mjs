@@ -74,13 +74,23 @@ function buildBentoSvg(mode) {
     .sans { font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
-    @keyframes blurReveal {
+    /* Original Clean Staggered Fade-Lift Cycle: #6 → #4 (6.8s loop) */
+    @keyframes slide1Cycle {
       0% { opacity: 0; transform: translateY(14px); }
-      100% { opacity: 1; transform: translateY(0); }
+      10%, 42% { opacity: 1; transform: translateY(0); }
+      50%, 100% { opacity: 0; transform: translateY(-10px); }
     }
-    .h1 { opacity: 0; animation: blurReveal 0.8s cubic-bezier(0.4,0,0,1) 0.08s forwards; }
-    .h2 { opacity: 0; animation: blurReveal 0.8s cubic-bezier(0.4,0,0,1) 0.28s forwards; }
-    .h3 { opacity: 0; animation: blurReveal 0.8s cubic-bezier(0.4,0,0,1) 0.48s forwards; }
+    @keyframes slide2Cycle {
+      0%, 50% { opacity: 0; transform: translateY(14px); }
+      60%, 92% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-10px); }
+    }
+    .s1l1 { opacity: 0; animation: slide1Cycle 6.8s cubic-bezier(0.4,0,0,1) 0s infinite; }
+    .s1l2 { opacity: 0; animation: slide1Cycle 6.8s cubic-bezier(0.4,0,0,1) 0.14s infinite; }
+    .s1l3 { opacity: 0; animation: slide1Cycle 6.8s cubic-bezier(0.4,0,0,1) 0.28s infinite; }
+    .s2l1 { opacity: 0; animation: slide2Cycle 6.8s cubic-bezier(0.4,0,0,1) 0s infinite; }
+    .s2l2 { opacity: 0; animation: slide2Cycle 6.8s cubic-bezier(0.4,0,0,1) 0.14s infinite; }
+    .s2l3 { opacity: 0; animation: slide2Cycle 6.8s cubic-bezier(0.4,0,0,1) 0.28s infinite; }
 
     @keyframes cardEnter {
       0% { opacity: 0; transform: translateY(12px); }
@@ -174,12 +184,18 @@ function buildBentoSvg(mode) {
     </clipPath>
   </defs>
 
-  <!-- HERO (#6 — SF Pro Display stack, original blur-reveal stagger) -->
-  <text x="4" y="48" class="sans h1" font-size="42" font-weight="600" fill="${p.text}" letter-spacing="-1.4">Glad you’re here.</text>
-  <text x="4" y="96" class="sans h2" font-size="42" font-weight="600" letter-spacing="-1.4">
+  <!-- HERO (#6 → #4 with original staggered fade-lift cycle) -->
+  <text x="4" y="48" class="sans s1l1" font-size="42" font-weight="600" fill="${p.text}" letter-spacing="-1.4">Glad you’re here.</text>
+  <text x="4" y="96" class="sans s1l2" font-size="42" font-weight="600" letter-spacing="-1.4">
     <tspan fill="${p.muted}" font-weight="500">I build</tspan><tspan fill="${p.text}"> web products</tspan><tspan fill="${p.muted}" font-weight="500"> &amp;</tspan>
   </text>
-  <text x="4" y="144" class="sans h3" font-size="42" font-weight="600" fill="${p.accent}" letter-spacing="-1.4">growth that lasts.</text>
+  <text x="4" y="144" class="sans s1l3" font-size="42" font-weight="600" fill="${p.accent}" letter-spacing="-1.4">growth that lasts.</text>
+
+  <text x="4" y="48" class="sans s2l1" font-size="42" font-weight="600" fill="${p.text}" letter-spacing="-1.4">Hey — I’m Sushil.</text>
+  <text x="4" y="96" class="sans s2l2" font-size="42" font-weight="600" letter-spacing="-1.4">
+    <tspan fill="${p.muted}" font-weight="500">Obsessed with</tspan><tspan fill="${p.text}"> clean UI</tspan>
+  </text>
+  <text x="4" y="144" class="sans s2l3" font-size="42" font-weight="600" fill="${p.accent}" letter-spacing="-1.4">&amp; compounding growth.</text>
 
   <!-- Half-width thin divider (keeps exact airy spacing before Bento cards) -->
   <line x1="4" y1="176" x2="374" y2="176" stroke="${p.divider}" stroke-width="1"/>
@@ -315,7 +331,7 @@ const outDir = path.join(process.cwd(), 'assets');
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, 'bento-light.svg'), buildBentoSvg('light'));
 fs.writeFileSync(path.join(outDir, 'bento-dark.svg'), buildBentoSvg('dark'));
-fs.writeFileSync(path.join(outDir, 'bento-light-v15.svg'), buildBentoSvg('light'));
-fs.writeFileSync(path.join(outDir, 'bento-dark-v15.svg'), buildBentoSvg('dark'));
+fs.writeFileSync(path.join(outDir, 'bento-light-v16.svg'), buildBentoSvg('light'));
+fs.writeFileSync(path.join(outDir, 'bento-dark-v16.svg'), buildBentoSvg('dark'));
 
-console.log('SUSHIL_IN_V15_GENERATED');
+console.log('SUSHIL_IN_V16_GENERATED');
