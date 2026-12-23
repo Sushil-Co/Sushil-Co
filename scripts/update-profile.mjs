@@ -30,7 +30,7 @@ if (dataPath && fs.existsSync(dataPath)) {
   throw new Error('Provide sushil-in-gh.json path or GITHUB_TOKEN');
 }
 
-const cal = ghData?.data?.user?.contributionsCollection?.contributionCalendar;
+const cal = (ghData?.data?.viewer || ghData?.data?.user)?.contributionsCollection?.contributionCalendar;
 const totalContribs = cal?.totalContributions ?? 0;
 const weeks = (cal?.weeks || []).slice(-34);
 
@@ -38,7 +38,18 @@ function buildHeatmap(isDark) {
   const colors = isDark
     ? ['#21262d', '#0e4429', '#006d32', '#26a641', '#39d353']
     : ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'];
-  const level = (c) => {
+  const levelMap = {
+    NONE: 0,
+    FIRST_QUARTILE: 1,
+    SECOND_QUARTILE: 2,
+    THIRD_QUARTILE: 3,
+    FOURTH_QUARTILE: 4,
+  };
+  const fillFor = (d) => {
+    if (d.contributionLevel && d.contributionLevel in levelMap) {
+      return colors[levelMap[d.contributionLevel]];
+    }
+    const c = d.contributionCount;
     if (!c || c <= 0) return colors[0];
     if (c <= 2) return colors[1];
     if (c <= 5) return colors[2];
@@ -48,10 +59,29 @@ function buildHeatmap(isDark) {
   let out = '';
   weeks.forEach((w, wi) => {
     (w.contributionDays || []).slice(0, 7).forEach((d, di) => {
-      out += `<rect x="${wi * 14.2}" y="${di * 13}" width="10.5" height="10" rx="2" fill="${level(d.contributionCount)}"/>`;
+      out += `<rect x="${wi * 14.2}" y="${di * 13}" width="10.5" height="10" rx="2" fill="${fillFor(d)}"/>`;
     });
   });
   return out;
+}
+
+function buildMonthLabels(fill) {
+  const names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  let lastMonth = -1;
+  let lastX = -999;
+  const parts = [];
+  weeks.forEach((w, wi) => {
+    const first = (w.contributionDays || [])[0];
+    if (!first?.date) return;
+    const m = Number(first.date.slice(5, 7)) - 1;
+    const x = wi * 14.2;
+    if (m !== lastMonth && x - lastX >= 28) {
+      parts.push(`<text x="${x.toFixed(1)}" y="0" class="sans" font-size="10.5" fill="${fill}">${names[m]}</text>`);
+      lastMonth = m;
+      lastX = x;
+    }
+  });
+  return parts.join('');
 }
 
 function buildBentoSvg(mode) {
@@ -94,9 +124,7 @@ function buildBentoSvg(mode) {
         scaleText: '#16a34a',
       };
 
-  const monthLabels = ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-    .map((m, i) => `<text x="${i * 63}" y="0" class="sans" font-size="10.5" fill="${p.sub}">${m}</text>`)
-    .join('');
+  const monthLabels = buildMonthLabels(p.sub);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="624" viewBox="0 0 840 624" fill="none">
   <style>
@@ -236,7 +264,7 @@ function buildBentoSvg(mode) {
   <text x="308" y="452" class="sans" font-size="13.5" font-weight="500" fill="${p.sub}">Contributions</text>
   <text x="816" y="452" class="sans" font-size="12" font-weight="400" fill="${p.sub}" text-anchor="end">2026</text>
 
-  <text x="308" y="486" class="sans" font-size="16" font-weight="500" fill="${p.text}">${totalContribs} ${totalContribs === 1 ? 'contribution' : 'contributions'} in the last year</text>
+  <text x="308" y="486" class="sans" font-size="16" font-weight="500" fill="${p.text}">${totalContribs.toLocaleString('en-US')} ${totalContribs === 1 ? 'contribution' : 'contributions'} in the last year</text>
   <g transform="translate(308,508)">${monthLabels}</g>
   <g transform="translate(308,518)">${buildHeatmap(isDark)}</g>
 </svg>`;
