@@ -197,14 +197,6 @@ function buildBentoSvg(mode) {
   </text>
   <text x="4" y="126" class="sans h3" font-size="34" font-weight="600" fill="${p.accent}" letter-spacing="-1">Strategist.</text>
 
-  <g transform="translate(198,115)">
-    <g class="avail">
-      <circle cx="0" cy="0" r="4.5" fill="#22c55e" class="g-ring"/>
-      <circle cx="0" cy="0" r="4.5" fill="#22c55e"/>
-      <text x="12" y="4" class="sans" font-size="13" font-weight="500" fill="${p.pillText}">Available</text>
-    </g>
-  </g>
-
   <!-- ROW 1 LEFT: What I Build (411 x 226) — Plain heading + clean vertical timeline -->
   <rect x="0.5" y="178.5" width="411" height="226" rx="20" fill="${p.cardBg}" stroke="${p.cardBorder}"/>
   <text x="26" y="210" class="sans" font-size="13.5" font-weight="500" fill="${p.sub}">What I Build</text>
