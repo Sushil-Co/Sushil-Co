@@ -259,14 +259,24 @@ function buildBentoSvg(mode) {
   <text x="135" y="595" class="sans" font-size="9.5" font-weight="500" fill="${p.sub}" text-anchor="middle" letter-spacing="1.8">REMOTE WORLDWIDE</text>
   <text x="135" y="610" class="sans" font-size="9" fill="${p.muted}" text-anchor="middle" letter-spacing="0.8">28.6139° N, 77.2090° E</text>
 
-  <!-- ROW 2 RIGHT: Real Live Contributions Calendar (555 x 204) — Plain heading -->
+  <!-- ROW 2 RIGHT: Currently Open To (555 x 203) — Plain heading, replaces duplicate Contributions -->
   <rect x="284.5" y="420.5" width="555" height="203" rx="20" fill="${p.cardBg}" stroke="${p.cardBorder}"/>
-  <text x="308" y="452" class="sans" font-size="13.5" font-weight="500" fill="${p.sub}">Contributions</text>
-  <text x="816" y="452" class="sans" font-size="12" font-weight="400" fill="${p.sub}" text-anchor="end">2026</text>
+  <text x="308" y="452" class="sans" font-size="13.5" font-weight="500" fill="${p.sub}">Currently Open To</text>
+  <text x="816" y="452" class="sans" font-size="12" font-weight="400" fill="${p.sub}" text-anchor="end">Remote</text>
 
-  <text x="308" y="486" class="sans" font-size="16" font-weight="500" fill="${p.text}">${totalContribs.toLocaleString('en-US')} ${totalContribs === 1 ? 'contribution' : 'contributions'} in the last year</text>
-  <g transform="translate(308,508)">${monthLabels}</g>
-  <g transform="translate(308,518)">${buildHeatmap(isDark)}</g>
+  <circle cx="314" cy="489" r="3.5" fill="${p.dot}" class="d1"/>
+  <text x="330" y="492" class="sans" font-size="13.5" font-weight="500" fill="${p.text}">Custom Websites &amp; SaaS</text>
+  <text x="330" y="508" class="sans" font-size="11.5" fill="${p.sub}">High-craft UI, dashboards &amp; scalable web apps</text>
+  <line x1="308" y1="521" x2="816" y2="521" stroke="${p.line}" stroke-width="0.8" opacity="0.65"/>
+
+  <circle cx="314" cy="541" r="3.5" fill="${p.dot}" class="d2"/>
+  <text x="330" y="544" class="sans" font-size="13.5" font-weight="500" fill="${p.text}">AI Workflow Automations</text>
+  <text x="330" y="560" class="sans" font-size="11.5" fill="${p.sub}">Smart systems that save time every day</text>
+  <line x1="308" y1="573" x2="816" y2="573" stroke="${p.line}" stroke-width="0.8" opacity="0.65"/>
+
+  <circle cx="314" cy="593" r="3.5" fill="${p.accent}" class="d3"/>
+  <text x="330" y="596" class="sans" font-size="13.5" font-weight="500" fill="${p.text}">SEO, AEO, GEO &amp; Performance Ads</text>
+  <text x="330" y="612" class="sans" font-size="11.5" fill="${p.sub}">Traffic built to convert into real sales</text>
 </svg>`;
 }
 
