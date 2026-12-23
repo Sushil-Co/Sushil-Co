@@ -190,14 +190,14 @@ function buildBentoSvg(mode) {
     </clipPath>
   </defs>
 
-  <!-- HERO (No Book a call button, exact clean Alex Carter rhythm) -->
-  <text x="4" y="42" class="sans h1" font-size="34" font-weight="600" fill="${p.text}" letter-spacing="-1">Hi, I’m Sushil Kumar!</text>
+  <!-- HERO (Option 1 — clean Alex Carter rhythm, no repeated name) -->
+  <text x="4" y="42" class="sans h1" font-size="34" font-weight="600" fill="${p.text}" letter-spacing="-1">Hi, I’m a Developer!</text>
   <text x="4" y="84" class="sans h2" font-size="34" font-weight="600" letter-spacing="-1">
-    <tspan fill="${p.muted}" font-weight="500">I’m a</tspan><tspan fill="${p.text}"> Developer &amp; Growth</tspan>
+    <tspan fill="${p.muted}" font-weight="500">I build</tspan><tspan fill="${p.text}"> Websites, SaaS</tspan><tspan fill="${p.muted}" font-weight="500"> &amp;</tspan>
   </text>
-  <text x="4" y="126" class="sans h3" font-size="34" font-weight="600" fill="${p.accent}" letter-spacing="-1">Strategist.</text>
+  <text x="4" y="126" class="sans h3" font-size="34" font-weight="600" fill="${p.accent}" letter-spacing="-1">Growth Systems.</text>
 
-  <g transform="translate(198,115)">
+  <g transform="translate(278,115)">
     <g class="avail">
       <circle cx="0" cy="0" r="4.5" fill="#22c55e" class="g-ring"/>
       <circle cx="0" cy="0" r="4.5" fill="#22c55e"/>
