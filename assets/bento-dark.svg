@@ -103,12 +103,12 @@
     </clipPath>
   </defs>
 
-  <!-- HERO (Option 2 — SF Pro Display stack, no Available tag, no Book button) -->
-  <text x="4" y="48" class="sans h1" font-size="42" font-weight="600" fill="#e6edf3" letter-spacing="-1.4">Hi, I’m Sushil Kumar.</text>
+  <!-- HERO (#6 — SF Pro Display stack, original blur-reveal stagger) -->
+  <text x="4" y="48" class="sans h1" font-size="42" font-weight="600" fill="#e6edf3" letter-spacing="-1.4">Glad you’re here.</text>
   <text x="4" y="96" class="sans h2" font-size="42" font-weight="600" letter-spacing="-1.4">
-    <tspan fill="#7d8590" font-weight="500">Crafting</tspan><tspan fill="#e6edf3"> digital products</tspan>
+    <tspan fill="#7d8590" font-weight="500">I build</tspan><tspan fill="#e6edf3"> web products</tspan><tspan fill="#7d8590" font-weight="500"> &amp;</tspan>
   </text>
-  <text x="4" y="144" class="sans h3" font-size="42" font-weight="600" fill="#fb923c" letter-spacing="-1.4">that drive sales.</text>
+  <text x="4" y="144" class="sans h3" font-size="42" font-weight="600" fill="#fb923c" letter-spacing="-1.4">growth that lasts.</text>
 
   <!-- Half-width thin divider (keeps exact airy spacing before Bento cards) -->
   <line x1="4" y1="176" x2="374" y2="176" stroke="#262c36" stroke-width="1"/>

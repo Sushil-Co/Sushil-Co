@@ -174,12 +174,12 @@ function buildBentoSvg(mode) {
     </clipPath>
   </defs>
 
-  <!-- HERO (Option 2 — SF Pro Display stack, no Available tag, no Book button) -->
-  <text x="4" y="48" class="sans h1" font-size="42" font-weight="600" fill="${p.text}" letter-spacing="-1.4">Hi, I’m Sushil Kumar.</text>
+  <!-- HERO (#6 — SF Pro Display stack, original blur-reveal stagger) -->
+  <text x="4" y="48" class="sans h1" font-size="42" font-weight="600" fill="${p.text}" letter-spacing="-1.4">Glad you’re here.</text>
   <text x="4" y="96" class="sans h2" font-size="42" font-weight="600" letter-spacing="-1.4">
-    <tspan fill="${p.muted}" font-weight="500">Crafting</tspan><tspan fill="${p.text}"> digital products</tspan>
+    <tspan fill="${p.muted}" font-weight="500">I build</tspan><tspan fill="${p.text}"> web products</tspan><tspan fill="${p.muted}" font-weight="500"> &amp;</tspan>
   </text>
-  <text x="4" y="144" class="sans h3" font-size="42" font-weight="600" fill="${p.accent}" letter-spacing="-1.4">that drive sales.</text>
+  <text x="4" y="144" class="sans h3" font-size="42" font-weight="600" fill="${p.accent}" letter-spacing="-1.4">growth that lasts.</text>
 
   <!-- Half-width thin divider (keeps exact airy spacing before Bento cards) -->
   <line x1="4" y1="176" x2="374" y2="176" stroke="${p.divider}" stroke-width="1"/>
@@ -315,7 +315,7 @@ const outDir = path.join(process.cwd(), 'assets');
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, 'bento-light.svg'), buildBentoSvg('light'));
 fs.writeFileSync(path.join(outDir, 'bento-dark.svg'), buildBentoSvg('dark'));
-fs.writeFileSync(path.join(outDir, 'bento-light-v14.svg'), buildBentoSvg('light'));
-fs.writeFileSync(path.join(outDir, 'bento-dark-v14.svg'), buildBentoSvg('dark'));
+fs.writeFileSync(path.join(outDir, 'bento-light-v15.svg'), buildBentoSvg('light'));
+fs.writeFileSync(path.join(outDir, 'bento-dark-v15.svg'), buildBentoSvg('dark'));
 
-console.log('SUSHIL_IN_V14_GENERATED');
+console.log('SUSHIL_IN_V15_GENERATED');
