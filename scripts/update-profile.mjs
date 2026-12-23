@@ -98,7 +98,7 @@ function buildBentoSvg(mode) {
     .map((m, i) => `<text x="${i * 63}" y="0" class="sans" font-size="10.5" fill="${p.sub}">${m}</text>`)
     .join('');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="580" viewBox="0 0 840 580" fill="none">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="598" viewBox="0 0 840 598" fill="none">
   <style>
     .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
     @keyframes blurReveal {
@@ -158,7 +158,7 @@ function buildBentoSvg(mode) {
       <stop offset="100%" stop-color="${p.mapFadeTop}" stop-opacity="1"/>
     </linearGradient>
     <clipPath id="mapClip">
-      <rect x="0.5" y="376.5" width="268" height="203" rx="20"/>
+      <rect x="0.5" y="394.5" width="268" height="203" rx="20"/>
     </clipPath>
   </defs>
 
@@ -169,79 +169,81 @@ function buildBentoSvg(mode) {
   </text>
   <text x="4" y="126" class="sans h3" font-size="34" font-weight="600" fill="${p.accent}" letter-spacing="-1">Strategist.</text>
 
-  <g class="avail" transform="translate(208,116)">
-    <circle cx="0" cy="0" r="4.5" fill="#22c55e" class="g-ring"/>
-    <circle cx="0" cy="0" r="4.5" fill="#22c55e"/>
-    <text x="12" y="4" class="sans" font-size="13" font-weight="500" fill="${p.pillText}">Available</text>
+  <g transform="translate(198,115)">
+    <g class="avail">
+      <circle cx="0" cy="0" r="4.5" fill="#22c55e" class="g-ring"/>
+      <circle cx="0" cy="0" r="4.5" fill="#22c55e"/>
+      <text x="12" y="4" class="sans" font-size="13" font-weight="500" fill="${p.pillText}">Available</text>
+    </g>
   </g>
 
-  <!-- ROW 1 LEFT: What I Build (408 x 208) -->
-  <rect x="0.5" y="152.5" width="411" height="208" rx="20" fill="${p.cardBg}" stroke="${p.cardBorder}"/>
+  <!-- ROW 1 LEFT: What I Build (411 x 226) — stacked title + subtitle -->
+  <rect x="0.5" y="152.5" width="411" height="226" rx="20" fill="${p.cardBg}" stroke="${p.cardBorder}"/>
   <rect x="20" y="172" width="84" height="24" rx="12" fill="${p.pillBg}" stroke="${p.pillBorder}"/>
   <text x="62" y="188" class="sans" font-size="11" font-weight="500" fill="${p.pillText}" text-anchor="middle">What I Build</text>
 
-  <line x1="28" y1="218" x2="28" y2="332" stroke="${p.line}" stroke-width="1"/>
+  <line x1="28" y1="218" x2="28" y2="344" stroke="${p.line}" stroke-width="1"/>
   <circle cx="28" cy="220" r="3.5" fill="${p.dot}" class="d1"/>
   <text x="44" y="223" class="sans" font-size="13" font-weight="500" fill="${p.text}">Premium Websites</text>
-  <text x="180" y="223" class="sans" font-size="11" fill="${p.sub}">Custom UI · Edge-fast speed</text>
+  <text x="44" y="239" class="sans" font-size="11" fill="${p.sub}">Custom UI · Edge-fast speed</text>
 
-  <circle cx="28" cy="256" r="3.5" fill="${p.dot}" class="d2"/>
-  <text x="44" y="259" class="sans" font-size="13" font-weight="500" fill="${p.text}">SaaS Dashboards</text>
-  <text x="180" y="259" class="sans" font-size="11" fill="${p.sub}">Clean admin &amp; web tools</text>
+  <circle cx="28" cy="260" r="3.5" fill="${p.dot}" class="d2"/>
+  <text x="44" y="263" class="sans" font-size="13" font-weight="500" fill="${p.text}">SaaS Dashboards</text>
+  <text x="44" y="279" class="sans" font-size="11" fill="${p.sub}">Clean admin &amp; web tools</text>
 
-  <circle cx="28" cy="292" r="3.5" fill="${p.dot}" class="d3"/>
-  <text x="44" y="295" class="sans" font-size="13" font-weight="500" fill="${p.text}">Landing Pages</text>
-  <text x="180" y="295" class="sans" font-size="11" fill="${p.sub}">Focused · Conversion ready</text>
+  <circle cx="28" cy="300" r="3.5" fill="${p.dot}" class="d3"/>
+  <text x="44" y="303" class="sans" font-size="13" font-weight="500" fill="${p.text}">Landing Pages</text>
+  <text x="44" y="319" class="sans" font-size="11" fill="${p.sub}">Focused · Conversion ready</text>
 
-  <circle cx="28" cy="328" r="3.5" fill="${p.dot}" class="d4"/>
-  <text x="44" y="331" class="sans" font-size="13" font-weight="500" fill="${p.text}">AI Automations</text>
-  <text x="180" y="331" class="sans" font-size="11" fill="${p.sub}">Workflows that save time</text>
+  <circle cx="28" cy="340" r="3.5" fill="${p.dot}" class="d4"/>
+  <text x="44" y="343" class="sans" font-size="13" font-weight="500" fill="${p.text}">AI Automations</text>
+  <text x="44" y="359" class="sans" font-size="11" fill="${p.sub}">Workflows that save time</text>
 
-  <!-- ROW 1 RIGHT: Growth & Sales (411 x 208) -->
-  <rect x="428.5" y="152.5" width="411" height="208" rx="20" fill="${p.cardBg}" stroke="${p.cardBorder}"/>
+  <!-- ROW 1 RIGHT: Growth & Sales (411 x 226) -->
+  <rect x="428.5" y="152.5" width="411" height="226" rx="20" fill="${p.cardBg}" stroke="${p.cardBorder}"/>
   <rect x="450" y="172" width="100" height="24" rx="12" fill="${p.pillBg}" stroke="${p.pillBorder}"/>
   <text x="500" y="188" class="sans" font-size="11" font-weight="500" fill="${p.pillText}" text-anchor="middle">Growth &amp; Sales</text>
 
-  <text x="450" y="220" class="sans" font-size="16" font-weight="500" fill="${p.text}">SEO, AEO, GEO &amp; Ads</text>
-  <text x="450" y="238" class="sans" font-size="11.5" fill="${p.sub}">Traffic that converts into leads &amp; sales</text>
+  <text x="450" y="224" class="sans" font-size="16" font-weight="500" fill="${p.text}">SEO, AEO, GEO &amp; Ads</text>
+  <text x="450" y="242" class="sans" font-size="11.5" fill="${p.sub}">Traffic that converts into leads &amp; sales</text>
 
-  <rect x="744" y="206" width="72" height="22" rx="11" fill="${p.scaleBg}"/>
-  <text x="780" y="221" class="sans" font-size="10.5" font-weight="600" fill="${p.scaleText}" text-anchor="middle">↗ Scaling</text>
+  <rect x="744" y="210" width="72" height="22" rx="11" fill="${p.scaleBg}"/>
+  <text x="780" y="225" class="sans" font-size="10.5" font-weight="600" fill="${p.scaleText}" text-anchor="middle">↗ Scaling</text>
 
-  <g transform="translate(450,258)">
+  <g transform="translate(450,270)">
     <path d="M0 78 C 60 72, 100 50, 165 54 C 230 58, 280 28, 366 8 L 366 84 L 0 84 Z" fill="url(#areaGrad)"/>
     <path class="c-line" d="M0 78 C 60 72, 100 50, 165 54 C 230 58, 280 28, 366 8" stroke="${p.accent}" stroke-width="2.4" stroke-linecap="round"/>
     <circle class="c-dot" cx="364" cy="9" r="4" fill="${p.accent}"/>
   </g>
 
   <!-- ROW 2 LEFT: Stylized INDIA Map with Radar Pin (269 x 204) -->
-  <rect x="0.5" y="376.5" width="268" height="203" rx="20" fill="${p.mapBg}" stroke="${p.cardBorder}"/>
+  <rect x="0.5" y="394.5" width="268" height="203" rx="20" fill="${p.mapBg}" stroke="${p.cardBorder}"/>
   <g clip-path="url(#mapClip)">
-    <path d="M-10 416 C 55 410, 105 456, 170 446 C 225 436, 250 398, 290 410" stroke="${p.mapRoad}" stroke-width="5"/>
-    <path d="M-10 486 C 48 494, 90 450, 155 480 C 215 510, 240 470, 290 486" stroke="${p.mapRoad}" stroke-width="3.5"/>
-    <path d="M52 365 C 64 430, 92 490, 82 590" stroke="${p.mapRoad}" stroke-width="3"/>
-    <path d="M168 365 C 158 430, 190 498, 180 590" stroke="${p.mapRoad}" stroke-width="4"/>
-    <path d="M15 520 L 265 495 M 20 445 L 260 420" stroke="${p.mapRoad}" stroke-width="1.4" opacity="0.7"/>
-    <rect x="0.5" y="376.5" width="268" height="203" fill="url(#mapFade)"/>
+    <path d="M-10 434 C 55 428, 105 474, 170 464 C 225 454, 250 416, 290 428" stroke="${p.mapRoad}" stroke-width="5"/>
+    <path d="M-10 504 C 48 512, 90 468, 155 498 C 215 528, 240 488, 290 504" stroke="${p.mapRoad}" stroke-width="3.5"/>
+    <path d="M52 383 C 64 448, 92 508, 82 608" stroke="${p.mapRoad}" stroke-width="3"/>
+    <path d="M168 383 C 158 448, 190 516, 180 608" stroke="${p.mapRoad}" stroke-width="4"/>
+    <path d="M15 538 L 265 513 M 20 463 L 260 438" stroke="${p.mapRoad}" stroke-width="1.4" opacity="0.7"/>
+    <rect x="0.5" y="394.5" width="268" height="203" fill="url(#mapFade)"/>
   </g>
-  <rect x="20" y="396" width="48" height="24" rx="12" fill="${p.pillBg}" stroke="${p.pillBorder}"/>
-  <text x="44" y="412" class="sans" font-size="11" font-weight="500" fill="${p.pillText}" text-anchor="middle">Map</text>
-  <circle cx="135" cy="462" r="6" fill="none" stroke="${p.accent}" stroke-width="1.5" class="m-ring"/>
-  <circle cx="135" cy="462" r="5" fill="${p.accent}"/>
-  <text x="135" y="534" class="sans" font-size="15" font-weight="500" fill="${p.text}" text-anchor="middle" letter-spacing="4.5">INDIA</text>
-  <text x="135" y="551" class="sans" font-size="9.5" font-weight="500" fill="${p.sub}" text-anchor="middle" letter-spacing="1.8">REMOTE WORLDWIDE</text>
-  <text x="135" y="566" class="sans" font-size="9" fill="${p.muted}" text-anchor="middle" letter-spacing="0.8">28.6139° N, 77.2090° E</text>
+  <rect x="20" y="414" width="48" height="24" rx="12" fill="${p.pillBg}" stroke="${p.pillBorder}"/>
+  <text x="44" y="430" class="sans" font-size="11" font-weight="500" fill="${p.pillText}" text-anchor="middle">Map</text>
+  <circle cx="135" cy="480" r="6" fill="none" stroke="${p.accent}" stroke-width="1.5" class="m-ring"/>
+  <circle cx="135" cy="480" r="5" fill="${p.accent}"/>
+  <text x="135" y="552" class="sans" font-size="15" font-weight="500" fill="${p.text}" text-anchor="middle" letter-spacing="4.5">INDIA</text>
+  <text x="135" y="569" class="sans" font-size="9.5" font-weight="500" fill="${p.sub}" text-anchor="middle" letter-spacing="1.8">REMOTE WORLDWIDE</text>
+  <text x="135" y="584" class="sans" font-size="9" fill="${p.muted}" text-anchor="middle" letter-spacing="0.8">28.6139° N, 77.2090° E</text>
 
   <!-- ROW 2 RIGHT: Real Live Contributions Calendar (555 x 204) -->
-  <rect x="284.5" y="376.5" width="555" height="203" rx="20" fill="${p.cardBg}" stroke="${p.cardBorder}"/>
-  <rect x="308" y="396" width="96" height="24" rx="12" fill="${p.pillBg}" stroke="${p.pillBorder}"/>
-  <text x="356" y="412" class="sans" font-size="11" font-weight="500" fill="${p.pillText}" text-anchor="middle">Contributions</text>
-  <rect x="762" y="396" width="54" height="24" rx="12" fill="${p.pillBg}" stroke="${p.pillBorder}"/>
-  <text x="789" y="412" class="sans" font-size="11" font-weight="500" fill="${p.pillText}" text-anchor="middle">2026</text>
+  <rect x="284.5" y="394.5" width="555" height="203" rx="20" fill="${p.cardBg}" stroke="${p.cardBorder}"/>
+  <rect x="308" y="414" width="96" height="24" rx="12" fill="${p.pillBg}" stroke="${p.pillBorder}"/>
+  <text x="356" y="430" class="sans" font-size="11" font-weight="500" fill="${p.pillText}" text-anchor="middle">Contributions</text>
+  <rect x="762" y="414" width="54" height="24" rx="12" fill="${p.pillBg}" stroke="${p.pillBorder}"/>
+  <text x="789" y="430" class="sans" font-size="11" font-weight="500" fill="${p.pillText}" text-anchor="middle">2026</text>
 
-  <text x="308" y="446" class="sans" font-size="16" font-weight="500" fill="${p.text}">${totalContribs} contributions in the last year</text>
-  <g transform="translate(308,466)">${monthLabels}</g>
-  <g transform="translate(308,476)">${buildHeatmap(isDark)}</g>
+  <text x="308" y="464" class="sans" font-size="16" font-weight="500" fill="${p.text}">${totalContribs} ${totalContribs === 1 ? 'contribution' : 'contributions'} in the last year</text>
+  <g transform="translate(308,484)">${monthLabels}</g>
+  <g transform="translate(308,494)">${buildHeatmap(isDark)}</g>
 </svg>`;
 }
 
