@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="268" height="203" viewBox="0 0 268 203" fill="none">
+  <style>.sans{font-family:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+    @keyframes rad{0%{r:6;opacity:.9}100%{r:24;opacity:0}}
+    .mr{animation:rad 2.2s cubic-bezier(.2,.7,.4,1) infinite}
+  </style>
+  <defs>
+    <linearGradient id="mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0"/><stop offset="68%" stop-color="#ffffff" stop-opacity="0.9"/><stop offset="100%" stop-color="#ffffff" stop-opacity="1"/></linearGradient>
+    <clipPath id="mc"><rect x="0.5" y="0.5" width="267" height="202" rx="20"/></clipPath>
+  </defs>
+  <rect x="0.5" y="0.5" width="267" height="202" rx="20" fill="#fafafa" stroke="#eaecef"/>
+  <g clip-path="url(#mc)">
+    <path d="M-10 40 C 55 34, 105 80, 170 70 C 225 60, 250 22, 290 34" stroke="#e4e4e7" stroke-width="5"/>
+    <path d="M-10 110 C 48 118, 90 74, 155 104 C 215 134, 240 94, 290 110" stroke="#e4e4e7" stroke-width="3.5"/>
+    <path d="M52 -11 C 64 54, 92 114, 82 214" stroke="#e4e4e7" stroke-width="3"/>
+    <path d="M168 -11 C 158 54, 190 122, 180 214" stroke="#e4e4e7" stroke-width="4"/>
+    <path d="M15 144 L 265 119 M 20 69 L 260 44" stroke="#e4e4e7" stroke-width="1.4" opacity="0.7"/>
+    <rect x="0.5" y="0.5" width="267" height="202" fill="url(#mf)"/>
+  </g>
+  <text x="24" y="32" class="sans" font-size="12.5" font-weight="500" fill="#6b7280">Map</text>
+  <circle cx="134" cy="86" r="6" fill="none" stroke="#f97316" stroke-width="1.5" class="mr"/>
+  <circle cx="134" cy="86" r="5" fill="#f97316"/>
+  <text x="134" y="158" class="sans" font-size="15" font-weight="500" fill="#141416" text-anchor="middle" letter-spacing="4.5">INDIA</text>
+  <text x="134" y="175" class="sans" font-size="9.5" font-weight="500" fill="#6b7280" text-anchor="middle" letter-spacing="1.8">REMOTE WORLDWIDE</text>
+  <text x="134" y="190" class="sans" font-size="9" fill="#b4b4ba" text-anchor="middle" letter-spacing="0.8">28.6139° N, 77.2090° E</text>
+</svg>
